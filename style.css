@@ -67,10 +67,45 @@
             margin-bottom: 5px;
         }
 
+        .balance-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
         .balance-amount {
             font-size: 32px;
             font-weight: 700;
-            margin-bottom: 5px;
+        }
+
+        .toggle-balance-icon {
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .toggle-balance-icon:hover {
+            opacity: 1;
+        }
+
+        .balance-amount.hidden {
+            letter-spacing: 3px;
+        }
+
+        .balance-amount.hidden::after {
+            content: '••••••••••••';
+            font-size: 20px;
+        }
+
+        .balance-amount.hidden {
+            font-size: 0;
+        }
+
+        .balance-amount.hidden::after {
+            font-size: 32px;
         }
 
         .account-number {

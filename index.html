@@ -25,7 +25,10 @@
 
             <div class="balance-section">
                 <p class="balance-label">Welcome, Pablo.</p>
-                <h1 class="balance-amount">₦546,567,320.50</h1>
+                <div class="balance-container">
+                    <h1 class="balance-amount" id="balanceAmount">₦546,567,320.50</h1>
+                    <i class="fas fa-eye toggle-balance-icon" id="toggleBalance"></i>
+                </div>
                 <p class="account-number">
                     <i class="fas fa-credit-card"></i>
                     **** **** **** 3456
@@ -531,9 +534,78 @@
             alert('Promo claimed successfully!');
         });
 
+        // Toggle balance visibility
+        const balanceAmount = document.getElementById('balanceAmount');
+        const toggleIcon = document.getElementById('toggleBalance');
+        let isBalanceVisible = true;
+
+        toggleIcon.addEventListener('click', function () {
+            isBalanceVisible = !isBalanceVisible;
+            if (isBalanceVisible) {
+                balanceAmount.classList.remove('hidden');
+                toggleIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            } else {
+                balanceAmount.classList.add('hidden');
+                toggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            }
+        });
+
         // View all transactions functionality
+        const additionalTransactions = [
+            { icon: 'fas fa-car', title: 'Taxi Ride', time: 'Oct 9, 11:45 AM', amount: '-₦2,500.00', type: 'negative' },
+            { icon: 'fas fa-hospital', title: 'Medical Check-up', time: 'Oct 8, 09:20 AM', amount: '-₦5,000.00', type: 'negative' },
+            { icon: 'fas fa-book', title: 'Online Course', time: 'Oct 7, 3:15 PM', amount: '-₦12,000.00', type: 'negative' },
+            { icon: 'fas fa-gamepad', title: 'Gaming Store', time: 'Oct 6, 7:30 PM', amount: '-₦4,200.00', type: 'negative' },
+            { icon: 'fas fa-coffee', title: 'Coffee Shop', time: 'Oct 5, 8:45 AM', amount: '-₦1,500.00', type: 'negative' },
+            { icon: 'fas fa-plane', title: 'Flight Booking', time: 'Oct 4, 2:20 PM', amount: '-₦45,000.00', type: 'negative' },
+            { icon: 'fas fa-film', title: 'Movie Tickets', time: 'Oct 3, 6:00 PM', amount: '-₦3,500.00', type: 'negative' },
+            { icon: 'fas fa-dumbbell', title: 'Gym Membership', time: 'Oct 2, 10:00 AM', amount: '-₦15,000.00', type: 'negative' },
+            { icon: 'fas fa-dropbox', title: 'Cloud Storage', time: 'Oct 1, 12:00 PM', amount: '-₦2,000.00', type: 'negative' },
+            { icon: 'fas fa-gift', title: 'Gift Card Purchase', time: 'Sep 30, 4:45 PM', amount: '-₦20,000.00', type: 'negative' },
+            { icon: 'fas fa-users', title: 'Sarah Johnson', time: 'Sep 29, 1:30 PM', amount: '+₦25,000.00', type: 'positive' },
+            { icon: 'fas fa-briefcase', title: 'Freelance Payment', time: 'Sep 28, 11:00 AM', amount: '+₦35,000.00', type: 'positive' },
+            { icon: 'fas fa-restaurant', title: 'Restaurant', time: 'Sep 27, 7:15 PM', amount: '-₦8,500.00', type: 'negative' },
+            { icon: 'fas fa-home', title: 'Rent Payment', time: 'Sep 26, 9:00 AM', amount: '-₦150,000.00', type: 'negative' },
+            { icon: 'fas fa-shopping-cart', title: 'Online Shopping', time: 'Sep 25, 3:30 PM', amount: '-₦12,300.00', type: 'negative' },
+            { icon: 'fas fa-water', title: 'Water Bill', time: 'Sep 24, 10:15 AM', amount: '-₦3,200.00', type: 'negative' },
+            { icon: 'fas fa-gas-pump', title: 'Fuel', time: 'Sep 23, 5:45 PM', amount: '-₦25,000.00', type: 'negative' },
+            { icon: 'fas fa-music', title: 'Music Streaming', time: 'Sep 22, 8:30 AM', amount: '-₦990.00', type: 'negative' }
+        ];
+
+        let isExpanded = false;
+
         document.querySelector('.view-all').addEventListener('click', function () {
-            alert('Viewing all transactions');
+            const transactionsContainer = document.querySelector('.transactions');
+
+            if (!isExpanded) {
+                // Add the 18 additional transactions
+                additionalTransactions.forEach(trans => {
+                    const transactionEl = document.createElement('div');
+                    transactionEl.className = 'transaction additional-transaction';
+                    transactionEl.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="transaction-icon">
+                                <i class="${trans.icon}"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>${trans.title}</h4>
+                                <p>${trans.time}</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount ${trans.type}">${trans.amount}</div>
+                    `;
+                    transactionsContainer.appendChild(transactionEl);
+                });
+                this.textContent = 'Show Less';
+                isExpanded = true;
+            } else {
+                // Remove the additional transactions
+                document.querySelectorAll('.additional-transaction').forEach(trans => {
+                    trans.remove();
+                });
+                this.textContent = 'View All';
+                isExpanded = false;
+            }
         });
     </script>
 </body>
